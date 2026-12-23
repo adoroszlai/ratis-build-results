@@ -1,0 +1,26 @@
+-------------------------------------------------------------------------------
+Test set: org.apache.ratis.grpc.TestLinearizableReadAppliedIndexWithGrpc
+-------------------------------------------------------------------------------
+Tests run: 12, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 25.36 s <<< FAILURE! -- in org.apache.ratis.grpc.TestLinearizableReadAppliedIndexWithGrpc
+org.apache.ratis.grpc.TestLinearizableReadAppliedIndexWithGrpc.testFollowerLinearizableReadFailsWhenInstallingSnapshot -- Time elapsed: 3.861 s <<< ERROR!
+org.apache.ratis.protocol.exceptions.TimeoutIOException: client-00000000000B: Timed out 3s for RaftClientRequest:client-00000000000B->s0@group-794C0A0A8894, cid=414, seq=null, RO, QUERY
+	at org.apache.ratis.grpc.client.GrpcClientRpc.sendRequest(GrpcClientRpc.java:193)
+	at org.apache.ratis.grpc.client.GrpcClientRpc.sendRequest(GrpcClientRpc.java:148)
+	at org.apache.ratis.client.impl.BlockingImpl.sendRequest(BlockingImpl.java:147)
+	at org.apache.ratis.client.impl.BlockingImpl.sendRequestWithRetry(BlockingImpl.java:109)
+	at org.apache.ratis.client.impl.BlockingImpl.send(BlockingImpl.java:95)
+	at org.apache.ratis.client.impl.BlockingImpl.sendReadOnly(BlockingImpl.java:64)
+	at org.apache.ratis.ReadOnlyRequestTests.runTestFollowerLinearizableReadFailsWhenInstallingSnapshot(ReadOnlyRequestTests.java:284)
+	at org.apache.ratis.LinearizableReadTests.lambda$runWithNewCluster$0(LinearizableReadTests.java:89)
+	at org.apache.ratis.server.impl.MiniRaftCluster$Factory$Get.runWithNewCluster(MiniRaftCluster.java:146)
+	at org.apache.ratis.LinearizableReadTests.runWithNewCluster(LinearizableReadTests.java:87)
+	at org.apache.ratis.LinearizableReadTests.testFollowerLinearizableReadFailsWhenInstallingSnapshot(LinearizableReadTests.java:233)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: java.util.concurrent.TimeoutException
+	at java.base/java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1981)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2116)
+	at org.apache.ratis.grpc.client.GrpcClientRpc.sendRequest(GrpcClientRpc.java:184)
+	... 13 more
+
